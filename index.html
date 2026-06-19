@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrosocial por la Paz de Colombia | Servicios Temporales</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        /* Implementación estricta de San Francisco y fuentes nativas premium */
+                        sans: [
+                            '-apple-system', 
+                            'BlinkMacSystemFont', 
+                            '"San Francisco"', 
+                            '"Helvetica Neue"', 
+                            'Helvetica', 
+                            'Arial', 
+                            'sans-serif'
+                        ],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#051611',     // Verde casi negro profundo
+                            forest: '#0A281E',   // Verde bosque elegante
+                            leaf: '#185B44',     // Verde medio para acentos y textos
+                            sand: '#F4F1EA',     // Beige/Arena para fondos cálidos
+                            clay: '#C88D5B',     // Tono tierra/dorado para contrastes finos
+                            light: '#FAFAFA',    // Blanco suavizado
+                        }
+                    },
+                    letterSpacing: {
+                        tighter: '-.04em',
+                        tight: '-.02em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #051611;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .nav-scrolled {
+            background: rgba(250, 250, 250, 0.85);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Imágenes con recorte premium (Pill shape y rounded) */
+        .img-editorial {
+            border-radius: 2rem;
+            object-fit: cover;
+            box-shadow: 0 25px 50px -12px rgba(5, 22, 17, 0.15);
+        }
+
+        .minimal-card {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(10, 40, 30, 0.05);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .minimal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(10, 40, 30, 0.1);
+            border-color: rgba(24, 91, 68, 0.2);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F4F1EA; }
+        ::-webkit-scrollbar-thumb { background: #185B44; border-radius: 10px; }
+        
+        /* Efecto de texto con color arcilla */
+        .text-highlight {
+            color: #C88D5B;
+        }
+    </style>
+</head>
+<body class="font-sans overflow-x-hidden selection:bg-brand-leaf selection:text-white">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex justify-between items-center">
+                
+                <!-- Logotipo SVG + Texto -->
+                <div class="flex-shrink-0 cursor-pointer group flex items-center gap-3" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 text-brand-leaf group-hover:text-brand-clay transition-colors duration-500">
+                        <!-- Abstract Leaf/Network SVG Logo -->
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 5C25.147 5 5 25.147 5 50C5 74.853 25.147 95 50 95C74.853 95 95 74.853 95 50" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M50 5C74.853 5 95 25.147 95 50C95 50 74.853 30 50 30C25.147 30 5 50 5 50" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+                            <circle cx="50" cy="50" r="12" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h1 class="font-bold text-xl tracking-tight text-brand-forest">
+                        Agrosocial
+                    </h1>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-10 items-center">
+                    <a href="#nosotros" class="text-sm font-medium text-brand-forest/70 hover:text-brand-leaf transition-colors">La Empresa</a>
+                    <a href="#servicios" class="text-sm font-medium text-brand-forest/70 hover:text-brand-leaf transition-colors">Servicios</a>
+                    <a href="#sedes" class="text-sm font-medium text-brand-forest/70 hover:text-brand-leaf transition-colors">Sedes</a>
+                    <a href="#contacto" class="text-sm font-medium bg-brand-forest text-white px-6 py-2.5 rounded-full hover:bg-brand-leaf transition-colors">Contacto</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-forest focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-sand/95 backdrop-blur-xl border-t border-gray-200 absolute w-full shadow-2xl">
+            <div class="px-6 py-8 space-y-6 text-center">
+                <a href="#nosotros" class="block text-lg font-medium text-brand-forest">La Empresa</a>
+                <a href="#servicios" class="block text-lg font-medium text-brand-forest">Servicios Temporales</a>
+                <a href="#sedes" class="block text-lg font-medium text-brand-forest">Sedes</a>
+                <a href="#contacto" class="block text-lg font-medium text-brand-clay">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-[90vh] flex items-center pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Text Column -->
+                <div data-aos="fade-right" data-aos-duration="1200" class="max-w-2xl">
+                    <p class="text-xs md:text-sm font-bold text-brand-clay uppercase tracking-widest mb-6">
+                        Empresa de Servicios Temporales
+                    </p>
+                    <h2 class="text-5xl md:text-7xl font-bold text-brand-dark mb-8 leading-[1.05] tracking-tight">
+                        Talento humano que <span class="text-brand-leaf">impulsa</span> su crecimiento.
+                    </h2>
+                    <p class="text-xl text-brand-forest/80 font-medium leading-relaxed mb-12">
+                        Administramos su personal temporal con absoluta precisión legal y humana. Transformamos sus retos operativos en productividad y paz laboral.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <a href="#servicios" class="bg-brand-forest text-white px-8 py-4 rounded-full font-medium text-lg text-center hover:bg-brand-leaf transition-colors">
+                            Nuestras Soluciones
+                        </a>
+                        <a href="#nosotros" class="text-brand-forest px-8 py-4 font-medium text-lg text-center hover:text-brand-clay transition-colors flex items-center justify-center gap-2">
+                            Conocer la empresa <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image Column -->
+                <div class="relative hidden md:block h-[600px] w-full" data-aos="fade-left" data-aos-duration="1200">
+                    <!-- Decoración geométrica detrás de la imagen -->
+                    <div class="absolute inset-0 bg-brand-sand rounded-[2.5rem] transform translate-x-6 translate-y-6 -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop" 
+                         alt="Entorno corporativo moderno" 
+                         class="w-full h-full img-editorial object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="py-32 bg-brand-sand">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Imagen Secundaria -->
+                <div class="lg:col-span-5 order-2 lg:order-1" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop" 
+                         alt="Equipo de trabajo colaborativo" 
+                         class="w-full h-[500px] img-editorial object-cover shadow-xl">
+                </div>
+
+                <!-- Contenido -->
+                <div class="lg:col-span-7 order-1 lg:order-2 lg:pl-12" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-3xl md:text-5xl font-bold text-brand-dark leading-tight tracking-tight mb-8">
+                        Respaldo legal total.<br>
+                        <span class="text-brand-clay">Compromiso social profundo.</span>
+                    </h3>
+                    <p class="text-lg text-brand-forest/90 leading-relaxed mb-6">
+                        Agrosocial por la Paz de Colombia es una entidad especializada en la administración de talento humano bajo la figura de trabajadores en misión.
+                    </p>
+                    <p class="text-lg text-brand-forest/70 leading-relaxed mb-12">
+                        Operamos como el único y verdadero empleador, asumiendo íntegramente las obligaciones laborales, salariales y de seguridad social. Nuestro propósito es proveer flexibilidad operativa a su empresa mientras fomentamos el empleo formal y digno en el país.
+                    </p>
+                    
+                    <div class="flex items-center gap-8 border-t border-brand-forest/10 pt-8">
+                        <div>
+                            <p class="text-sm font-semibold text-brand-leaf uppercase tracking-wider mb-1">Identificación</p>
+                            <p class="text-xl font-bold text-brand-dark">NIT: 900965753-3</p>
+                        </div>
+                        <div class="h-12 w-px bg-brand-forest/20"></div>
+                        <div>
+                            <p class="text-sm font-semibold text-brand-leaf uppercase tracking-wider mb-1">Categoría</p>
+                            <p class="text-lg font-medium text-brand-dark">Empresa de Servicios Temporales</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            
+            <div class="mb-24 md:mb-32 max-w-3xl" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-brand-dark mb-6 tracking-tight">Especialidades Operativas</h2>
+                <p class="text-xl text-brand-forest/70 leading-relaxed">
+                    Un portafolio diseñado para abstraer la carga administrativa, permitiendo que su organización enfoque toda su energía en su razón de ser.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                
+                <!-- Servicio 1 -->
+                <div class="minimal-card rounded-[2rem] p-10" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 rounded-full bg-brand-sand text-brand-leaf flex items-center justify-center text-2xl mb-8">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-4 tracking-tight">Suministro de Personal</h3>
+                    <p class="text-brand-forest/70 leading-relaxed text-sm md:text-base">
+                        Dotación rápida de personal en misión para cubrir exigencias estacionales, reemplazos o proyectos productivos puntuales.
+                    </p>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="minimal-card rounded-[2rem] p-10" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 rounded-full bg-brand-sand text-brand-clay flex items-center justify-center text-2xl mb-8">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-4 tracking-tight">Administración de Nómina</h3>
+                    <p class="text-brand-forest/70 leading-relaxed text-sm md:text-base">
+                        Gestión absoluta del ciclo de pagos y aportes a la seguridad social. Su empresa recibe únicamente la facturación del servicio.
+                    </p>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="minimal-card rounded-[2rem] p-10" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 rounded-full bg-brand-sand text-brand-leaf flex items-center justify-center text-2xl mb-8">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-4 tracking-tight">Evaluación de Perfiles</h3>
+                    <p class="text-brand-forest/70 leading-relaxed text-sm md:text-base">
+                        Filtros rigurosos con pruebas psicotécnicas, verificación de antecedentes y entrevistas por competencias profesionales.
+                    </p>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div class="minimal-card rounded-[2rem] p-10" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-14 h-14 rounded-full bg-brand-sand text-brand-clay flex items-center justify-center text-2xl mb-8">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-4 tracking-tight">Seguridad en el Trabajo</h3>
+                    <p class="text-brand-forest/70 leading-relaxed text-sm md:text-base">
+                        Articulación perfecta con su sistema de prevención de riesgos para salvaguardar la integridad de cada colaborador.
+                    </p>
+                </div>
+
+                <!-- Servicio 5 -->
+                <div class="minimal-card rounded-[2rem] p-10" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-14 h-14 rounded-full bg-brand-sand text-brand-leaf flex items-center justify-center text-2xl mb-8">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-4 tracking-tight">Acompañamiento Jurídico</h3>
+                    <p class="text-brand-forest/70 leading-relaxed text-sm md:text-base">
+                        Auditoría y asesoramiento constante para asegurar que las labores se mantengan dentro del marco de la legalidad vigente.
+                    </p>
+                </div>
+
+                <!-- Servicio Destacado -->
+                <div class="bg-brand-forest rounded-[2rem] p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden" data-aos="fade-up" data-aos-delay="600">
+                    <!-- Decoración abstracta -->
+                    <div class="absolute -right-10 -bottom-10 opacity-10">
+                        <svg width="200" height="200" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="40" stroke="white" stroke-width="20"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="relative z-10">
+                        <h3 class="text-3xl font-bold text-white mb-4 tracking-tight">Agilice su operación.</h3>
+                        <p class="text-brand-sand/80 leading-relaxed text-sm md:text-base">
+                            Convierta la rigidez estructural en agilidad operativa hoy mismo.
+                        </p>
+                    </div>
+                    <div class="mt-12 relative z-10">
+                        <a href="#contacto" class="inline-flex items-center gap-2 bg-brand-clay text-white px-6 py-3 rounded-full font-medium hover:bg-white hover:text-brand-forest transition-colors">
+                            Iniciar evaluación <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="sedes" class="py-32 bg-brand-dark text-white relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="mb-20 max-w-2xl" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 tracking-tight">Presencia Nacional</h2>
+                <p class="text-xl text-brand-sand/70 leading-relaxed">
+                    Infraestructura dispuesta en centros económicos estratégicos para garantizar una cobertura oportuna en todo el territorio.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Sede Sincelejo -->
+                <div class="group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <div class="overflow-hidden rounded-[2rem] mb-6 h-64 relative">
+                        <div class="absolute inset-0 bg-brand-dark/40 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?q=80&w=800&auto=format&fit=crop" alt="Sincelejo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <p class="text-xs font-bold text-brand-clay tracking-widest uppercase mb-3">Sede Principal</p>
+                    <h3 class="text-3xl font-bold mb-3 tracking-tight">Sincelejo</h3>
+                    <p class="text-brand-sand/60 text-sm leading-relaxed">Núcleo administrativo. Operación enfocada en la región sabanera y articulación de estrategias a nivel país.</p>
+                </div>
+
+                <!-- Sede Barranquilla -->
+                <div class="group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <div class="overflow-hidden rounded-[2rem] mb-6 h-64 relative">
+                        <div class="absolute inset-0 bg-brand-dark/40 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1612028631317-062e52b86131?q=80&w=800&auto=format&fit=crop" alt="Barranquilla" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <p class="text-xs font-bold text-brand-clay tracking-widest uppercase mb-3">Región Caribe</p>
+                    <h3 class="text-3xl font-bold mb-3 tracking-tight">Barranquilla</h3>
+                    <p class="text-brand-sand/60 text-sm leading-relaxed">Conexión con la industria portuaria y logística. Respuesta ágil para operaciones marítimas y terrestres.</p>
+                </div>
+
+                <!-- Sede Bogotá -->
+                <div class="group cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+                    <div class="overflow-hidden rounded-[2rem] mb-6 h-64 relative">
+                        <div class="absolute inset-0 bg-brand-dark/40 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1583417637823-3e04e908b1f5?q=80&w=800&auto=format&fit=crop" alt="Bogotá" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <p class="text-xs font-bold text-brand-clay tracking-widest uppercase mb-3">Centro Empresarial</p>
+                    <h3 class="text-3xl font-bold mb-3 tracking-tight">Bogotá D.C.</h3>
+                    <p class="text-brand-sand/60 text-sm leading-relaxed">Soporte directo en la capital para requerimientos corporativos y de gran escala en el centro del país.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="pt-40 pb-20 bg-brand-sand">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="mb-32 text-center" data-aos="zoom-in" data-aos-duration="1000">
+                <h2 class="text-5xl md:text-7xl font-bold text-brand-dark tracking-tight mb-8">Inicie una conversación.</h2>
+                <p class="text-xl text-brand-forest/70 max-w-2xl mx-auto mb-12 font-medium">
+                    Estructuremos juntos la solución temporal que su empresa requiere para su próxima fase de expansión.
+                </p>
+                
+                <a href="mailto:funagrosocial@hotmail.com" class="inline-block border-b-4 border-brand-clay pb-2 text-3xl md:text-5xl font-bold text-brand-forest hover:text-brand-clay hover:border-brand-forest transition-colors break-all">
+                    funagrosocial@hotmail.com
+                </a>
+            </div>
+
+            <!-- Footer -->
+            <div class="border-t border-brand-forest/10 pt-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+                <div class="flex items-center gap-4">
+                    <div class="w-8 h-8 text-brand-leaf">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 5C25.147 5 5 25.147 5 50C5 74.853 25.147 95 50 95C74.853 95 95 74.853 95 50" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M50 5C74.853 5 95 25.147 95 50C95 50 74.853 30 50 30C25.147 30 5 50 5 50" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+                            <circle cx="50" cy="50" r="12" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="font-bold tracking-tight text-brand-dark">Agrosocial por la Paz de Colombia</h2>
+                        <p class="text-sm text-brand-forest/60">Servicios Temporales — NIT: 900965753-3</p>
+                    </div>
+                </div>
+                
+                <div class="text-left md:text-right">
+                    <p class="text-sm font-medium text-brand-dark mb-1">Sincelejo · Barranquilla · Bogotá</p>
+                    <p class="text-sm text-brand-forest/60">&copy; <span id="year"></span> Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            offset: 80,
+            duration: 1000,
+            easing: 'ease-out-cubic',
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.replace('py-6', 'py-4');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.replace('py-4', 'py-6');
+            }
+        });
+    </script>
+</body>
+</html>
